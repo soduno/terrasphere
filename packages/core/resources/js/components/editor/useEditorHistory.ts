@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type SetStateAction } from 'react';
-import type { EditorElement } from './ElementTypes';
+import type { EditorElement } from '../../types/editor';
 
 const MAX_HISTORY_LENGTH = 100;
 

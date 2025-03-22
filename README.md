@@ -81,3 +81,16 @@ php artisan terrasphere:admin admin@example.com --username=admin
 
 The command prompts securely for a password. When using Docker, prefix the
 command with `docker compose exec app`.
+
+## Production
+
+`compose.prod.yml` adjusts `compose.yaml` for running behind a reverse proxy that serves HTTPS:
+the site is published only on `127.0.0.1:${APP_PORT}`, MySQL is not published, and PHP is told
+requests are secure. In `.env` set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`,
+`APP_PORT` and real `DB_PASSWORD` and `DB_ROOT_PASSWORD` values, then:
+
+```bash
+docker compose -f compose.yaml -f compose.prod.yml run --rm frontend sh -c "npm ci && npm run build"
+docker compose -f compose.yaml -f compose.prod.yml up -d --build
+docker compose -f compose.yaml -f compose.prod.yml exec app php artisan migrate --force
+```

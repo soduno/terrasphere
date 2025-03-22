@@ -1,0 +1,22 @@
+# Production overrides for compose.yaml, behind a reverse proxy on the host that serves HTTPS.
+#   docker compose -f compose.yaml -f compose.prod.yml run --rm frontend sh -c "npm ci && npm run build"
+#   docker compose -f compose.yaml -f compose.prod.yml up -d --build
+# Set APP_ENV=production, APP_DEBUG=false, APP_URL and real database passwords in .env first.
+name: terrasphere
+
+services:
+    caddy:
+        # Only the host's proxy reaches the site; MySQL is not published at all.
+        ports: !override
+            - "127.0.0.1:${APP_PORT:-8080}:80"
+        volumes: !override
+            - ./docker/Caddyfile.prod:/etc/caddy/Caddyfile:ro
+            - .:/var/www/html:ro
+            - caddy_data:/data
+            - caddy_config:/config
+
+    frontend:
+        ports: !reset []
+
+    mysql:
+        ports: !reset []

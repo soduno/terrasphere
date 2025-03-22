@@ -1,0 +1,17 @@
+# Production: the host's proxy terminates HTTPS and talks plain HTTP to this server, so PHP is
+# told the request is secure; otherwise Laravel builds http:// URLs for assets and redirects.
+:80 {
+    root * /var/www/html
+
+    @internal {
+        path_regexp ^/(?:\..*|artisan$|bootstrap(?:/|$)|composer\.(?:json|lock)$|compose(?:\.prod)?\.ya?ml$|config(?:/|$)|docker(?:/|$)|extends(?:/|$)|node_modules(?:/|$)|package(?:-lock)?\.json$|packages(?:/|$)|README\.md$|routes(?:/|$)|storage(?:/|$)|tsconfig\.json$|vendor(?:/|$)|vite\.config\.(?:js|ts)$|hot$)
+    }
+
+    route {
+        respond @internal 404
+        php_fastcgi app:9000 {
+            env HTTPS on
+        }
+        file_server
+    }
+}
