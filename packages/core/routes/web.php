@@ -7,12 +7,14 @@ use Inertia\Inertia;
 use Inertia\Response;
 use TerraSphere\Core\Http\Controllers\Admin\AuthenticationController;
 use TerraSphere\Core\Http\Controllers\Admin\DashboardController;
+use TerraSphere\Core\Http\Controllers\Admin\DemoLoginController;
 use TerraSphere\Core\Http\Controllers\Admin\FieldSetController;
 use TerraSphere\Core\Http\Controllers\Admin\MenuController;
 use TerraSphere\Core\Http\Controllers\Admin\PageController;
 use TerraSphere\Core\Http\Controllers\Admin\ProfileController;
 use TerraSphere\Core\Http\Controllers\Admin\SettingsController;
 use TerraSphere\Core\Http\Controllers\Admin\UserSettingController;
+use TerraSphere\Core\Http\Middleware\EndExpiredDemoSession;
 use TerraSphere\Core\Http\Middleware\HandleAdminInertiaRequests;
 use TerraSphere\Core\Http\Middleware\RequireAdminAuthentication;
 
@@ -24,8 +26,11 @@ Route::middleware(['web', HandleAdminInertiaRequests::class])
     ->group(function (): void {
         Route::get('/login', [AuthenticationController::class, 'create'])->name('login');
         Route::post('/login', [AuthenticationController::class, 'store'])->name('login.store');
+        Route::post('/demo-login/{demoUser}', [DemoLoginController::class, 'store'])
+            ->middleware('throttle:20,1')
+            ->name('demo-login');
 
-        Route::middleware(RequireAdminAuthentication::class)->group(function (): void {
+        Route::middleware([RequireAdminAuthentication::class, EndExpiredDemoSession::class])->group(function (): void {
             Route::post('/logout', [AuthenticationController::class, 'destroy'])->name('logout');
             Route::get('/', DashboardController::class)->name('dashboard');
             Route::get('/content', [PageController::class, 'index'])->name('content');

@@ -39,7 +39,8 @@ final class LocalContentSeeder extends Seeder
 
     public function run(LocalizationManager $localization): void
     {
-        if (! app()->environment(['local', 'development', 'testing'])) {
+        // A demo installation restores this content on every demo reset.
+        if (! app()->environment(['local', 'development', 'testing']) && ! config('terrasphere.demo.enabled')) {
             throw new RuntimeException('The local content seeder cannot run in this environment.');
         }
 
