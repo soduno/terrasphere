@@ -12,6 +12,7 @@ use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use TerraSphere\Core\Demo\DemoMode;
 use TerraSphere\Core\Models\UserProfile;
 
 final class ProfileController
@@ -80,6 +81,12 @@ final class ProfileController
         ]);
 
         $user = $request->user();
+
+        if (app(DemoMode::class)->isDemoUser($user)) {
+            throw ValidationException::withMessages([
+                'current_password' => ['The password of a demo account cannot be changed.'],
+            ]);
+        }
 
         if (!Hash::check($validated['current_password'], $user->password)) {
             throw ValidationException::withMessages([
