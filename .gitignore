@@ -42,5 +42,3 @@ Thumbs.db
 !/storage/framework/sessions/.gitignore
 !/storage/framework/views/.gitignore
 !/storage/logs/.gitignore
-
-.claude/settings.local.json
