@@ -94,3 +94,22 @@ docker compose -f compose.yaml -f compose.prod.yml run --rm frontend sh -c "npm 
 docker compose -f compose.yaml -f compose.prod.yml up -d --build
 docker compose -f compose.yaml -f compose.prod.yml exec app php artisan migrate --force
 ```
+
+### GitHub Actions
+
+[Deploy](.github/workflows/deploy.yml) runs on pushes to `main` or manually on `main`.
+The [server script](.github/deploy.sh) fast-forwards the clean checkout at
+`/srv/apps/terrasphere`, builds Vite assets, starts MySQL, recreates PHP-FPM and Caddy,
+waits for Composer to finish, runs migrations and checks `/` and `/admin/login`.
+Run `bash /srv/apps/terrasphere/.github/deploy.sh` on the server for a manual deploy.
+
+The server needs the production environment above, the script checked out before the
+first run, read access to origin, Docker Compose, Git, flock, timeout and curl.
+Set the repository Actions secrets `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`
+for a Cloudflare Access service token allowed on `ssh.duun.me`, `DEPLOY_KNOWN_HOSTS`
+for the verified host key line and `DEPLOY_SSH_KEY` for the dedicated private key.
+Prefix its public key in `~administrator/.ssh/authorized_keys` with the following.
+
+```text
+restrict,command="/usr/bin/bash /srv/apps/terrasphere/.github/deploy.sh"
+```
