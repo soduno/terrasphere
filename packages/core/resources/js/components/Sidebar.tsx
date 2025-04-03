@@ -97,19 +97,12 @@ export function Sidebar() {
   };
 
   return (
-    <aside className="w-[300px] bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 flex flex-col shadow-sm">
-      <div className="p-6 border-b border-gray-100 dark:border-gray-800">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/30">
-            <Layers className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400">CMS Platform</p>
-          </div>
-        </div>
+    <aside className="w-full overflow-y-auto rounded-2xl lg:w-[300px] lg:overflow-hidden lg:rounded-none bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 flex flex-col shadow-sm">
+      <div className="hidden border-b border-gray-100 p-6 dark:border-gray-800 lg:block">
+        <AdminBrand />
       </div>
 
-      <nav className="flex-1 p-6 overflow-auto">
+      <nav className="flex-1 p-3 lg:overflow-auto lg:p-6">
         <ul className="space-y-1">
           {navigation.map((item) => {
             const Icon = icons[item.icon] ?? FileText;
@@ -195,7 +188,7 @@ export function Sidebar() {
         </ul>
       </nav>
 
-      <div className="p-6 border-t border-gray-100 dark:border-gray-800 space-y-4">
+      <div className="shrink-0 p-3 lg:p-6 border-t border-gray-100 dark:border-gray-800 space-y-2 lg:space-y-4">
         <button
           onClick={toggleTheme}
           className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-200 transition-all"
@@ -221,5 +214,19 @@ export function Sidebar() {
         </div>
       </div>
     </aside>
+  );
+}
+
+export function AdminBrand() {
+  return (
+    <div className="flex items-center gap-2.5 text-gray-900 dark:text-white">
+      <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 shadow-md shadow-indigo-500/25 lg:size-10">
+        <Layers aria-hidden className="size-5 text-white" />
+      </span>
+      <div>
+        <span className="font-semibold tracking-tight">TerraSphere</span>
+        <p className="hidden text-xs text-gray-500 dark:text-gray-400 lg:block">CMS Platform</p>
+      </div>
+    </div>
   );
 }

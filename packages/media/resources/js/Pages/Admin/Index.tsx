@@ -401,7 +401,7 @@ export default function MediaIndex({ images, formats, summary }: MediaProps) {
             : 'Delete'
         }
         renderRow={(image, state: DataTableRowState) => (
-          <div className="grid gap-5 px-6 py-5 md:grid-cols-[20px_minmax(250px,1.2fr)_minmax(220px,1fr)_90px_110px_44px] md:items-center md:gap-6">
+          <div className="grid gap-5 px-6 py-5 2xl:grid-cols-[20px_minmax(250px,1.2fr)_minmax(220px,1fr)_90px_110px_44px] 2xl:items-center 2xl:gap-6">
             <div className="flex items-center">
               <Checkbox
                 aria-label={`Select ${image.name}`}
@@ -409,7 +409,7 @@ export default function MediaIndex({ images, formats, summary }: MediaProps) {
                 disabled={!image.deleteUrl || isDeleting}
                 onCheckedChange={() => state.toggle()}
               />
-              <span className="ml-2 text-xs text-gray-500 md:hidden dark:text-gray-400">
+              <span className="ml-2 text-xs text-gray-500 2xl:hidden dark:text-gray-400">
                 Select
               </span>
             </div>
@@ -500,7 +500,7 @@ export default function MediaIndex({ images, formats, summary }: MediaProps) {
                 <button
                   type="button"
                   disabled={isDeleting}
-                  className="flex size-9 items-center justify-center justify-self-start rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 disabled:cursor-not-allowed disabled:opacity-30 md:justify-self-end dark:hover:bg-gray-800 dark:hover:text-gray-200"
+                  className="flex size-9 items-center justify-center justify-self-start rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 disabled:cursor-not-allowed disabled:opacity-30 2xl:justify-self-end dark:hover:bg-gray-800 dark:hover:text-gray-200"
                   title="Image actions"
                   aria-label={`Actions for ${image.name}`}
                 >
@@ -552,7 +552,7 @@ export default function MediaIndex({ images, formats, summary }: MediaProps) {
           </div>
         )}
         renderListHeader={
-          <div className="hidden grid-cols-[20px_minmax(250px,1.2fr)_minmax(220px,1fr)_90px_110px_44px] gap-6 bg-gray-50/60 px-6 py-3 text-xs uppercase tracking-wider text-gray-500 md:grid dark:bg-gray-800/40 dark:text-gray-400">
+          <div className="hidden grid-cols-[20px_minmax(250px,1.2fr)_minmax(220px,1fr)_90px_110px_44px] gap-6 bg-gray-50/60 px-6 py-3 text-xs uppercase tracking-wider text-gray-500 2xl:grid dark:bg-gray-800/40 dark:text-gray-400">
             <span />
             <span>Image</span>
             <span>Used on</span>

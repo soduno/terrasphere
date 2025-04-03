@@ -444,7 +444,7 @@ export default function MediaEdit({ image, formats }: MediaEditProps) {
                 autoFocus
                 maxLength={255}
                 aria-label="Image name"
-                className="h-8 min-w-56 max-w-md border-indigo-400 bg-white px-2 text-base font-semibold text-gray-900 ring-2 ring-indigo-500/15 dark:bg-gray-900 dark:text-white"
+                className="h-8 w-full min-w-0 max-w-md sm:min-w-56 border-indigo-400 bg-white px-2 text-base font-semibold text-gray-900 ring-2 ring-indigo-500/15 dark:bg-gray-900 dark:text-white"
               />
             ) : (
               <button
@@ -457,7 +457,7 @@ export default function MediaEdit({ image, formats }: MediaEditProps) {
                 }}
                 disabled={isSavingName}
                 title="Double-click to rename"
-                className="group -ml-2 flex max-w-md items-center gap-2 rounded-lg px-2 py-1 text-left text-gray-900 transition-colors hover:bg-gray-100 disabled:cursor-wait dark:text-white dark:hover:bg-gray-800"
+                className="group -ml-2 flex max-w-full items-center sm:max-w-md gap-2 rounded-lg px-2 py-1 text-left text-gray-900 transition-colors hover:bg-gray-100 disabled:cursor-wait dark:text-white dark:hover:bg-gray-800"
               >
                 <span className="truncate text-base font-semibold">{imageName}</span>
                 {isSavingName
@@ -485,7 +485,7 @@ export default function MediaEdit({ image, formats }: MediaEditProps) {
       </header>
 
       <div className="grid flex-1 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex min-h-[520px] items-center justify-center overflow-hidden bg-[linear-gradient(45deg,#e5e7eb_25%,transparent_25%),linear-gradient(-45deg,#e5e7eb_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#e5e7eb_75%),linear-gradient(-45deg,transparent_75%,#e5e7eb_75%)] bg-[length:24px_24px] bg-[position:0_0,0_12px,12px_-12px,-12px_0px] p-6 dark:bg-[linear-gradient(45deg,#1f2937_25%,transparent_25%),linear-gradient(-45deg,#1f2937_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#1f2937_75%),linear-gradient(-45deg,transparent_75%,#1f2937_75%)]">
+        <main className="flex min-h-[40dvh] xl:min-h-[520px] items-center justify-center overflow-hidden bg-[linear-gradient(45deg,#e5e7eb_25%,transparent_25%),linear-gradient(-45deg,#e5e7eb_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#e5e7eb_75%),linear-gradient(-45deg,transparent_75%,#e5e7eb_75%)] bg-[length:24px_24px] bg-[position:0_0,0_12px,12px_-12px,-12px_0px] p-6 dark:bg-[linear-gradient(45deg,#1f2937_25%,transparent_25%),linear-gradient(-45deg,#1f2937_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#1f2937_75%),linear-gradient(-45deg,transparent_75%,#1f2937_75%)]">
           <div className="relative inline-block max-h-[calc(100vh-150px)] max-w-full shadow-2xl">
             <img
               ref={imageRef}

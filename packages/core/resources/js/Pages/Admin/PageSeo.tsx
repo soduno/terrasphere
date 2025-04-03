@@ -187,8 +187,8 @@ export default function PageSeo({ page, languages, locale }: PageSeoProps) {
   const previewUrl = canonicalUrl.trim() || 'https://example.com/page';
 
   return (
-    <div className="px-10 pt-10 pb-10">
-      <div className="mb-10 flex items-start justify-between gap-6">
+    <div className="px-4 pt-4 sm:px-6 sm:pt-6 xl:px-10 xl:pt-10 pb-10">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-4">
           <Button
             type="button"
@@ -207,7 +207,7 @@ export default function PageSeo({ page, languages, locale }: PageSeoProps) {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <LanguageSelector
             languages={languages}
             locale={locale}
@@ -256,7 +256,7 @@ export default function PageSeo({ page, languages, locale }: PageSeoProps) {
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-y-3 gap-4">
                   <Label htmlFor="meta-title">Meta title</Label>
                   <span className={`text-xs ${metaTitle.length > 60 ? 'text-amber-600' : 'text-gray-500'}`}>{metaTitle.length}/60 recommended</span>
                 </div>
@@ -272,7 +272,7 @@ export default function PageSeo({ page, languages, locale }: PageSeoProps) {
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-y-3 gap-4">
                   <Label htmlFor="meta-description">Meta description</Label>
                   <span className={`text-xs ${metaDescription.length > 160 ? 'text-amber-600' : 'text-gray-500'}`}>{metaDescription.length}/160 recommended</span>
                 </div>

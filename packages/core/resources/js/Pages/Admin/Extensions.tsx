@@ -64,7 +64,7 @@ export default function Extensions() {
   );
 
   return (
-    <div className="p-10">
+    <div className="p-4 sm:p-6 xl:p-10">
       <div className="mb-10">
         <h1 className="text-gray-900 dark:text-white mb-2">Extensions</h1>
         <p className="text-gray-500 dark:text-gray-400">Extend your CMS with powerful plugins and integrations.</p>

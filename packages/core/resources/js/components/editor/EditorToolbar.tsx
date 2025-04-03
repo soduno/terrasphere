@@ -31,8 +31,8 @@ export function EditorToolbar({
   };
 
   return (
-    <div className="bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 px-6 py-4 flex items-center justify-between shadow-sm">
-      <div className="flex items-center gap-4">
+    <div className="bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shrink-0 px-3 py-2 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-2 max-xl:max-h-[30dvh] max-xl:overflow-auto shadow-sm">
+      <div className="flex min-w-0 items-center gap-4">
         <Button
           variant="ghost"
           size="sm"
@@ -66,7 +66,7 @@ export function EditorToolbar({
               autoFocus
               maxLength={255}
               aria-label="Page name"
-              className="h-8 w-64 rounded-lg border-indigo-400 px-2 text-sm font-medium ring-2 ring-indigo-500/15 dark:bg-gray-800 dark:text-white"
+              className="h-8 w-64 max-w-full rounded-lg border-indigo-400 px-2 text-sm font-medium ring-2 ring-indigo-500/15 dark:bg-gray-800 dark:text-white"
             />
           ) : (
             <button
@@ -74,7 +74,7 @@ export function EditorToolbar({
               onDoubleClick={pageTitle.startEditing}
               disabled={pageTitle.isSaving || pageId === undefined}
               title="Double-click to rename"
-              className="group -ml-2 flex max-w-72 items-center gap-2 rounded-md px-2 py-0.5 text-left text-sm text-gray-900 transition-colors hover:bg-gray-100 disabled:cursor-wait dark:text-white dark:hover:bg-gray-800"
+              className="group -ml-2 flex max-w-full items-center sm:max-w-72 gap-2 rounded-md px-2 py-0.5 text-left text-sm text-gray-900 transition-colors hover:bg-gray-100 disabled:cursor-wait dark:text-white dark:hover:bg-gray-800"
             >
               <span className="truncate">{pageTitle.title}</span>
               {pageTitle.isSaving
@@ -97,7 +97,7 @@ export function EditorToolbar({
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <LanguageSelector
           languages={languages}
           locale={locale}

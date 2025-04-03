@@ -12,7 +12,7 @@ export function EditorSidebar({
   hasContainerElements,
 }: EditorSidebarProps) {
   return (
-    <aside className="w-[280px] overflow-y-auto border-r border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <aside className="w-full shrink-0 max-xl:max-h-[28dvh] xl:w-[280px] overflow-y-auto border-r border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
       <div className="space-y-6 p-6">
         {EDITOR_ELEMENT_GROUPS.map((group) => (
           <section key={group.title}>

@@ -57,7 +57,7 @@ export function EditorCanvas({
           event.preventDefault();
         }
       }}
-      className={`relative flex-1 overflow-auto bg-white p-12 transition-all ${canvasStateClass}`}
+      className={`relative min-w-0 flex-1 max-xl:min-h-[60dvh] overflow-auto bg-white p-3 sm:p-6 xl:p-12 transition-all ${canvasStateClass}`}
     >
       <EditorCanvasFeedback
         isFileDragging={interactions.isFileDragging}

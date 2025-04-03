@@ -288,7 +288,7 @@ export default function FieldsBuilder({ page, errors = {}, saveUrl, backUrl }: F
   return (
     <div className="min-h-full bg-gray-50/70 dark:bg-gray-950">
       <header className="sticky top-0 z-30 border-b border-gray-200/80 bg-white/90 px-6 py-4 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-950/90">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             <Button
               variant="ghost"

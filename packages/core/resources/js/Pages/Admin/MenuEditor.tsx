@@ -492,7 +492,7 @@ export default function MenuEditor({ menu, pages }: MenuEditorProps) {
         <div
           data-item-id={item.id}
           data-depth={depth}
-          className={`group flex items-center gap-2.5 px-4 py-3 rounded-xl transition-all relative ${
+          className={`group flex items-center gap-1 px-2 py-3 sm:gap-2.5 sm:px-4 rounded-xl transition-all relative ${
             isDragging
               ? 'invisible'
               : isEditing
@@ -501,7 +501,7 @@ export default function MenuEditor({ menu, pages }: MenuEditorProps) {
                   ? 'bg-purple-50/50 dark:bg-purple-950/30 ring-2 ring-purple-400/50'
                   : 'ring-1 ring-gray-100 dark:ring-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:ring-gray-300 dark:hover:ring-gray-700'
           }`}
-          style={{ marginLeft: `${depth * 24}px` }}
+          style={{ marginLeft: `min(${depth * 24}px, 12%)` }}
         >
           <div
             onMouseDown={(e) => handleMouseDown(e, item.id)}
@@ -546,8 +546,8 @@ export default function MenuEditor({ menu, pages }: MenuEditorProps) {
               </button>
             </>
           ) : (
-            <div className="flex-1 space-y-3 py-1">
-              <div className="flex gap-3">
+            <div className="min-w-0 flex-1 space-y-3 py-1">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <div className="flex-1 space-y-1.5">
                   <Label className="text-xs font-medium text-gray-600 dark:text-gray-400">Label</Label>
                   <Input
@@ -611,7 +611,7 @@ export default function MenuEditor({ menu, pages }: MenuEditorProps) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div className="flex items-center gap-2.5">
                   <Switch
                     id={`target-${item.id}`}
@@ -643,7 +643,7 @@ export default function MenuEditor({ menu, pages }: MenuEditorProps) {
   return (
     <div className="min-h-full bg-gray-50/70 dark:bg-gray-950">
       <header className="sticky top-0 z-30 border-b border-gray-200/80 bg-white/90 px-6 py-4 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-950/90">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             <Button
               variant="ghost"
@@ -673,8 +673,8 @@ export default function MenuEditor({ menu, pages }: MenuEditorProps) {
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-7xl gap-6 p-6">
-        <div className="w-96 shrink-0 space-y-5">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 p-3 sm:p-6 xl:flex-row xl:gap-6">
+        <div className="w-full shrink-0 space-y-5 xl:w-80 2xl:w-96">
           <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100 dark:bg-gray-900 dark:ring-gray-800">
             <div className="flex items-center gap-2 mb-1">
               <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center">
@@ -770,7 +770,7 @@ export default function MenuEditor({ menu, pages }: MenuEditorProps) {
           </div>
         </div>
 
-        <div className="flex-1 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100 dark:bg-gray-900 dark:ring-gray-800">
+        <div className="min-w-0 flex-1 rounded-2xl bg-white p-3 sm:p-6 shadow-sm ring-1 ring-gray-100 dark:bg-gray-900 dark:ring-gray-800">
           <div className="flex items-center gap-2 mb-1">
             <div className="w-7 h-7 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
               <ListTree className="w-3.5 h-3.5 text-gray-600 dark:text-gray-400" />

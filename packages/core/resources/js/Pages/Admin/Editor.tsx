@@ -129,7 +129,7 @@ export default function Editor({
     <TerraGravityProvider>
       <GridColumnSelectionProvider>
         <div
-        className="h-screen flex flex-col bg-gray-50/50 dark:bg-gray-950"
+        className="h-full flex flex-col bg-gray-50/50 dark:bg-gray-950"
         onDragOverCapture={(event) => {
           if (
             Array.from(event.dataTransfer.types)
@@ -152,7 +152,7 @@ export default function Editor({
           languages={languages}
           locale={locale}
         />
-        <div className="flex-1 flex overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto xl:flex-row xl:overflow-hidden">
           <EditorSidebar
             onAddElement={editor.addElement}
             showGridModal={() => setShowGridModal(true)}
@@ -198,7 +198,7 @@ export default function Editor({
                 <button
                   key={count}
                   onClick={() => addGridElement(count)}
-                  className="p-6 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-all hover:scale-105 active:scale-95"
+                  className="p-2 sm:p-6 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-all hover:scale-105 active:scale-95"
                 >
                   <div className="text-3xl text-gray-900 dark:text-white mb-1">{count}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">columns</div>

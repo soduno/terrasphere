@@ -767,9 +767,9 @@ export default function FieldsEditor({ page, languages, locale }: FieldsEditorPr
   };
 
   return (
-    <div className="p-10">
+    <div className="p-4 sm:p-6 xl:p-10">
       <div className="max-w-5xl mx-auto">
-        <div className="flex items-center justify-between mb-10">
+        <div className="flex flex-wrap items-center justify-between gap-y-3 mb-10">
           <div className="flex items-center gap-4">
             <Button
               variant="ghost"

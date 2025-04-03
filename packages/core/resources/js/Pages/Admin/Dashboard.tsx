@@ -28,19 +28,19 @@ const recentPages = [
 
 export default function Dashboard() {
   return (
-    <div className="p-10">
-      <div className="mb-10">
+    <div className="flex flex-col gap-5 p-3 sm:p-6 xl:p-8 min-[1320px]:h-full min-[1320px]:min-h-[520px]">
+      <div className="shrink-0">
         <h1 className="text-gray-900 dark:text-white mb-2">Dashboard</h1>
         <p className="text-gray-500 dark:text-gray-400">Welcome back! Here's what's happening with your content.</p>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      <div className="grid shrink-0 grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {stats.map((stat) => (
           <Card key={stat.name} className="border-0 shadow-sm dark:bg-gray-900 dark:border-gray-800 hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className={`p-3 rounded-xl bg-${stat.color}-50 dark:bg-${stat.color}-950 shadow-sm`}>
+            <CardContent className="p-3 last:pb-3 sm:p-5 sm:last:pb-5">
+              <div className="flex flex-wrap items-center justify-between gap-y-1 mb-2">
+                <div className={`p-2 sm:p-3 rounded-xl bg-${stat.color}-50 dark:bg-${stat.color}-950 shadow-sm`}>
                   <stat.icon className={`w-5 h-5 text-${stat.color}-600 dark:text-${stat.color}-400`} />
                 </div>
                 <span className="text-xs px-2 py-1 rounded-full bg-green-50 dark:bg-green-950 text-green-700 dark:text-green-400">{stat.change}</span>
@@ -52,17 +52,17 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-3 min-[1320px]:min-h-0 min-[1320px]:flex-1 min-[1320px]:grid-rows-1">
         {/* Chart */}
-        <Card className="lg:col-span-2 border-0 shadow-sm dark:bg-gray-900 dark:border-gray-800">
+        <Card className="min-h-0 min-w-0 xl:col-span-2 border-0 shadow-sm dark:bg-gray-900 dark:border-gray-800">
           <CardHeader>
             <CardTitle className="dark:text-white">Analytics Overview</CardTitle>
           </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
+          <CardContent className="h-64 min-w-0 px-3 min-[640px]:h-80 sm:px-6 min-[1320px]:h-auto min-[1320px]:min-h-0 min-[1320px]:flex-1">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <LineChart data={chartData}>
                 <XAxis dataKey="name" stroke="#9ca3af" />
-                <YAxis stroke="#9ca3af" />
+                <YAxis width={42} stroke="#9ca3af" />
                 <Tooltip contentStyle={{ backgroundColor: 'rgba(17, 24, 39, 0.95)', border: 'none', borderRadius: '8px' }} />
                 <Line type="monotone" dataKey="views" stroke="#6366f1" strokeWidth={3} />
               </LineChart>
@@ -71,11 +71,11 @@ export default function Dashboard() {
         </Card>
 
         {/* Recent Activity */}
-        <Card className="border-0 shadow-sm dark:bg-gray-900 dark:border-gray-800">
+        <Card className="min-h-0 min-w-0 border-0 shadow-sm dark:bg-gray-900 dark:border-gray-800">
           <CardHeader>
             <CardTitle className="dark:text-white">Recent Pages</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="min-h-0 min-[1320px]:overflow-y-auto">
             <div className="space-y-4">
               {recentPages.map((page, index) => (
                 <div key={index} className="pb-4 border-b border-gray-100 dark:border-gray-800 last:border-0 last:pb-0">

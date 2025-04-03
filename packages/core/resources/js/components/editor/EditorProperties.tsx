@@ -31,7 +31,7 @@ function PropertiesHeader() {
 
 function EmptyProperties() {
   return (
-    <aside className="w-[320px] shrink-0 border-l border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+    <aside className="w-full xl:w-[320px] shrink-0 border-l border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
       <div className="p-6">
         <PropertiesHeader />
         <div className="mt-16 flex flex-col items-center px-5 text-center">
@@ -116,7 +116,7 @@ export function EditorProperties({
 
   return (
     <>
-      <aside className="w-[320px] shrink-0 overflow-y-auto border-l border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+      <aside className="w-full xl:w-[320px] shrink-0 overflow-y-auto border-l border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
         <div className="p-6">
           <PropertiesHeader />
           <EditorPropertySections

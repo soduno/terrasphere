@@ -260,8 +260,8 @@ export function DataTable<T>({
   );
 
   return (
-    <div className="p-10">
-      <div className="flex items-center justify-between mb-10">
+    <div className="p-4 sm:p-6 xl:p-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-10">
         <div>
           <h1 className="text-gray-900 dark:text-white mb-2">{title}</h1>
           {description && (
@@ -286,7 +286,7 @@ export function DataTable<T>({
             />
           </div>
           {selectedIds.size > 0 && (
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 dark:border-indigo-900 dark:bg-indigo-950/30">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 dark:border-indigo-900 dark:bg-indigo-950/30">
               <span className="text-sm font-medium text-indigo-900 dark:text-indigo-200">
                 {selectedIds.size} selected
               </span>
