@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use TerraSphere\Core\Demo\DemoMode;
 use TerraSphere\Core\Models\User;
 
 final class AuthenticationController
@@ -23,7 +24,9 @@ final class AuthenticationController
             return redirect()->route('terrasphere.admin.dashboard');
         }
 
-        return Inertia::render('Admin/Login');
+        return Inertia::render('Admin/Login', [
+            'demoUsers' => app(DemoMode::class)->loginOptions(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
