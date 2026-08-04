@@ -1,5 +1,5 @@
-import { Head } from '@inertiajs/react'
-import { Layers, LockKeyhole, Moon, Sun } from 'lucide-react'
+import { Head, usePage } from '@inertiajs/react'
+import { Layers, LockKeyhole, Moon, Sun, UserRound } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 
 import { api } from '@adapter/api'
@@ -8,6 +8,16 @@ import { Button } from '@ui/button'
 import { Checkbox } from '@ui/checkbox'
 import { Input } from '@ui/input'
 import { Label } from '@ui/label'
+
+interface DemoUser {
+  key: string
+  name: string
+}
+
+interface LoginPageProps {
+  [key: string]: unknown
+  demoUsers?: DemoUser[]
+}
 
 export default function Login() {
   return (
@@ -22,8 +32,28 @@ function LoginPage() {
   const [login, setLogin] = useState('mail@simonduun.com')
   const [password, setPassword] = useState('1234')
   const [remember, setRemember] = useState(false)
-  const [errors, setErrors] = useState<Record<string, string>>({})
+  const { props } = usePage<LoginPageProps>()
+  // Errors from a redirect, e.g. an expired demo session.
+  const [errors, setErrors] = useState<Record<string, string>>(() => ({ ...props.errors }))
   const [processing, setProcessing] = useState(false)
+  const demoUsers = props.demoUsers ?? []
+
+  const handleDemoLogin = (demoUser: DemoUser) => {
+    setErrors({})
+
+    api.post(
+      `/admin/demo-login/${encodeURIComponent(demoUser.key)}`,
+      {},
+      {
+        inertia: true,
+        onStart: () => setProcessing(true),
+        onError: (nextErrors) => {
+          setErrors(nextErrors as Record<string, string>)
+        },
+        onFinish: () => setProcessing(false),
+      },
+    )
+  }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -126,6 +156,30 @@ function LoginPage() {
                     {processing ? 'Signing in…' : 'Sign in'}
                   </Button>
             </form>
+
+            {demoUsers.length > 0 && (
+              <div className="mt-8 space-y-3 border-t border-gray-100 pt-6 dark:border-gray-800">
+                <p className="text-sm font-medium text-gray-900 dark:text-white">Prøv demo</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Log ind uden kode. Demodata nulstilles automatisk efter 2 timer.
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {demoUsers.map((demoUser) => (
+                    <Button
+                      key={demoUser.key}
+                      type="button"
+                      variant="outline"
+                      disabled={processing}
+                      onClick={() => handleDemoLogin(demoUser)}
+                      className="h-11 rounded-xl"
+                    >
+                      <UserRound className="h-4 w-4" />
+                      {demoUser.name}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
         </div>
       </main>
